@@ -1,0 +1,17 @@
+#PBS -l select=1:ncpus=1:mpiprocs=1
+#PBS -N Additional
+#PBS -A UPSU0024
+#PBS -l walltime=12:00:00
+#PBS -l pmem=10GB
+#PBS -j oe
+#PBS -q share
+
+cd $PBS_O_WORKDIR
+cd ../run
+
+echo " "
+echo " "
+echo "Job started on `hostname` at `date`"
+module load R/3.3.2
+Rscript Additional_Failed.R $args 2>&1 >/dev/null
+echo "Job ended on `hostname` at `date`"

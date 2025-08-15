@@ -1,0 +1,9 @@
+       #PKG_FFLAGS += -I $(C_INCLUDE_PATH)
+       #PKG_LIBS   += -L $(LIBRARY_PATH)  # need to deal with : in path
+
+    for (lib in libs) {
+       dll <- dllName(lib)
+       cmd <- paste("touch", dll)
+       system(cmd)
+       #file.copy(dll, "../run", overwrite=T)
+    }

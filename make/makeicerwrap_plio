@@ -1,0 +1,38 @@
+DFLAGS = -DSTEREO \
+         -DEISANTA -DBEDMAP2 \
+         -DRESOL80 -DDTIMEICE=8. \
+                              \
+         -DRWRAP -DRWRAP_PATH -DRWRAP_PLIO -DRWRAP_TEST \
+         -DRCMMATRIX \
+         -DRCMFILE='"Runmis31_400w_40/LSX_mis31_400w_40.nc"' \
+         -DRCMTEMPSHIFT=2. \
+         -DRCMCO2=1.43 -DRCMWEI=2. -DOCEANDT=2. \
+                              \
+         -DSL_ICE5G \
+         -DFORCEPLEIST \
+         -DBEDROCK -DIFLITH \
+         -DNETCDF \
+         -DSCHOOFGL \
+         -DOCMARTIN \
+         -DLEVITUS \
+         -DFACEMELT \
+         -DCALVING \
+         -DCRHMELREAD \
+         -DIFREST=-1 \
+         -DNYEARSTART=0 \
+         -DNYEAREND=5000 \
+         -DNYEARRES=5000 \
+         -DNYEARHIS=1000 \
+         -DNYEAROUT2D=1000 \
+         -DNYEARTAB=40 \
+         -DNYEARTABBUD=40 \
+         -DCLIFFMELT -DTLAPSEPRECIP=0.
+
+#        -DRESOL160 -DDTIMEICE=8. \
+#        -DRESOL80 -DDTIMEICE=4. \
+
+#        -DPARAMCLIM -DSEARISECLIM \
+
+#        -DADAPTDT
+
+include makeicerwrap_common

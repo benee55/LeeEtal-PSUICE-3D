@@ -1,0 +1,54 @@
+SHELL = /bin/bash
+TIMESTAGE = $(shell echo $$(( $(NYEAREND) - $(NYEARSTART) )))
+DFLAGS += -DDOSPARSE -DNUMREC -DADAPTDT -DSPEEDLIMIT=5.e3 -DRESOL$(RESOL)
+ifneq (,$(TIMESTEP))
+    DFLAGS += -DDTIMEICE=$(TIMESTEP).
+endif
+# -DDTIMESTAGE=$(TIMESTAGE)
+
+.SUFFIXES: .F
+
+.F.o:
+	$(F77) $(ALL_FFLAGS) -c $< -o $@
+
+IFORT = $(strip $(shell command -v ifort))
+ifneq (,$(IFORT))
+    F77 = ifort
+    FFLAGS = -O3 -r8 -fpe1 -diag-disable 8290 -diag-disable 7713
+    CC = ifort
+    CXX = ifort
+else
+    PKG_FFLAGS += -fdefault-real-8
+endif
+
+HOST = $(shell uname -n)
+ifneq (,$(findstring aci,$(HOST)))
+    ifneq (,$(IFORT))
+        PKG_LIBS   += -L /opt/aci/sw/amber/14_intel-16.0.3_impi-5.1.3/lib
+        PKG_FFLAGS += -I /opt/aci/sw/amber/14_intel-16.0.3_impi-5.1.3/include
+    else
+        PKG_LIBS   += -L /opt/aci/sw/netcdf-fortran/4.4.4_gcc-5.3.1/lib64 -L /opt/aci/sw/netcdf/4.4.1_gcc-5.3.1/lib64
+        PKG_FFLAGS += -I /opt/aci/sw/netcdf-fortran/4.4.4_gcc-5.3.1/include
+    endif
+endif
+
+ifneq (,$(findstring woju,$(HOST)))
+    HOST=SCRiM
+endif
+ifneq (,$(findstring napa,$(HOST)))
+    HOST=SCRiM
+endif
+ifeq (SCRiM,$(HOST))
+    PKG_LIBS   += -L /usr/global/netcdf-fortran-4.4.1/lib
+    PKG_FFLAGS += -I /usr/global/netcdf-fortran-4.4.1/include
+endif
+
+ifneq (,$(findstring MAC,$(HOST)))
+#    ifneq (,$(IFORT))
+        PKG_FFLAGS += -I /opt/local/include
+        PKG_LIBS   += -L /opt/local/lib
+#    endif
+endif
+
+PKG_LIBS    += -lnetcdf -lnetcdff
+PKG_FFLAGS  += -I ../fortran $(DFLAGS)

@@ -1,0 +1,105 @@
+#-----------------------------------------------------
+# Makefile for compiling and linking sheet-shelf model
+#-----------------------------------------------------
+
+SHELL = /bin/bash
+IFORT = $(strip $(shell command -v ifort))
+HOST = $(shell uname -n)
+
+ DEBUG = 0
+#DEBUG = 1
+
+.SUFFIXES: .F .o
+
+#-----------------------------------------------------------------------
+
+DI = ../fortran
+
+ifneq (,$(IFORT))
+  FF = ifort
+  LL = ifort
+  COMPFLAGS = -r8 -fpe1 -diag-disable 8290 -diag-disable 7713
+  LOADFLAGS = -r8 -fpe1
+else
+  FF = gfortran
+  LL = gfortran
+  COMPFLAGS = -fdefault-real-8
+  LOADFLAGS = -fdefault-real-8
+endif
+
+ifneq (,$(findstring aci,$(HOST)))
+  ifneq (,$(IFORT))
+      NI = -I /opt/aci/sw/amber/14_intel-16.0.3_impi-5.1.3/include
+      NA = -L /opt/aci/sw/amber/14_intel-16.0.3_impi-5.1.3/lib
+  else
+      NI = -I /opt/aci/sw/netcdf-fortran/4.4.4_gcc-5.3.1/include
+      NA = -L /opt/aci/sw/netcdf-fortran/4.4.4_gcc-5.3.1/lib64 -L /opt/aci/sw/netcdf/4.4.1_gcc-5.3.1/lib64
+  endif
+endif
+
+ifneq (,$(findstring MAC,$(HOST)))
+    NI = -I /opt/local/include
+    NA = -L /opt/local/lib
+    ifeq (,$(IFORT))
+        FF = gfortran-mp-7
+        LL = gfortran-mp-7
+    endif
+endif
+
+ifeq ($(HOST),iguana.ems.psu.edu)
+  HOST = iguana
+  NI = /iguana/s1/pollard/Netcdf
+  NA = /iguana/s1/pollard/Netcdf
+  DI = /iguana/s1/pollard/Ebm2d/Codesheetshelf/Code
+endif
+
+#-----------------------------------------------------------------------
+
+this_makefile := $(lastword $(MAKEFILE_LIST))
+INCICE = $(DI)/*.h $(this_makefile)
+VPATH  = .:$(DI)
+IPATH  = -I$(DI) $(NI)
+
+#=========
+
+DFLAGSPA = -DDOSPARSE -DNUMREC
+
+#-----------------------------------------------------------------------
+
+ifeq ($(DEBUG),1)
+  DEBUGC = -g -C -traceback
+else
+  DEBUGC = -O3
+endif
+
+#DFLAGS2 = -DACI
+#DFLAGS2 = -DLOKI
+
+ LOADLIBS = $(NA) -lnetcdf -lnetcdff
+ SPALIBS =
+ 
+#-----------------------------------------------------------------------
+
+icode   = $(shell cd $(DI) ; ls *.F)
+icodeo := $(addsuffix .o, $(basename $(icode)))
+
+execname = sheetshelf.exe
+
+sheetshelf.exe: $(icodeo) 
+	echo ' '
+	echo '** Linking $(execname)'
+	$(LL) -o $(execname) \
+	    $(icodeo) \
+	    $(LOADLIBS) $(SPALIBS) 
+
+#-----------------------------------------------------------------------
+
+$(icodeo) : %.o:%.F $(INCICE)
+
+.F.o:
+	echo ' '
+	echo '** Compiling $*.F'
+	$(FF) $(COMPFLAGS) $(DFLAGS) $(DFLAGS2) $(DFLAGSPA) $(DEBUGC) \
+	   $(IPATH) -c $<
+
+#-----------------------------------------------------------------------

@@ -1,0 +1,22 @@
+
+#PBS -l nodes=1:ppn=5
+#PBS -l walltime=1:00:00
+#PBS -A kzk10_a_g_sc_default
+#PBS -m abe
+#PBS -M skl5261@psu.edu
+#PBS -l pmem=10GB
+#PBS -j oe
+
+
+cd ~/work/LeeEtal-PSUICE-3D/calibration/MPITest
+echo " "
+echo " "
+echo "Job started on `hostname` at `date`"
+
+module load gcc/5.3.1
+#module load intel
+#module load impi
+module load openmpi
+export LD_LIBRARY_PATH=/opt/aci/sw/netcdf-fortran/4.4.4_gcc-5.3.1/lib64:/opt/aci/sw/netcdf/4.4.1_gcc-5.3.1/lib64:/opt/aci/sw/hdf5/1.8.18_gcc-5.3.1/lib64:/opt/aci/sw/amber/14_intel-16.0.3_impi-5.1.3/lib:"${LD_LIBRARY_PATH}"
+
+mpirun -np 1  -machinefile $PBS_NODEFILE  Rscript LatinHyperCube_n4.R

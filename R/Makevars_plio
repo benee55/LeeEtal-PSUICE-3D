@@ -1,0 +1,31 @@
+NYEARSTART = 0
+NYEAREND   = 5000
+
+DFLAGS = -DSTEREO \
+         -DEISANTA -DBEDMAP2 \
+         -DRWRAP -DRWRAP_PATH -DRWRAP_PLIO \
+         -DRCMMATRIX \
+         -DRCMFILE='"Runmis31_400w_40/LSX_mis31_400w_40.nc"' \
+         -DRCMTEMPSHIFT=2. \
+         -DRCMCO2=1.43 -DRCMWEI=2. -DOCEANDT=2. \
+         -DSL_ICE5G \
+         -DFORCEPLEIST \
+         -DBEDROCK -DIFLITH \
+         -DNETCDF \
+         -DSCHOOFGL \
+         -DOCMARTIN \
+         -DLEVITUS \
+         -DFACEMELT \
+         -DCALVING \
+         -DCRHMELREAD \
+         -DIFREST=0 \
+         -DNYEARSTART=$(NYEARSTART) \
+         -DNYEAREND=$(NYEAREND) \
+         -DNYEARRES=$(TIMESTAGE) \
+         -DNYEARHIS=1000 \
+         -DNYEAROUT2D=1000 \
+         -DNYEARTAB=100 \
+         -DNYEARTABBUD=100 \
+         -DCLIFFMELT -DTLAPSEPRECIP=0.
+
+include Makevars_common

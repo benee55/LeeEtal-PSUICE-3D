@@ -1,0 +1,17 @@
+#PBS -l select=1:ncpus=1
+#PBS -N ToyData
+#PBS -A UPSU0024
+#PBS -l walltime=00:30:00
+#PBS -j oe
+#PBS -q share
+
+cd $PBS_O_WORKDIR
+cd ../run
+
+echo " "
+echo " "
+echo "Job started on `hostname` at `date`"
+
+module load R/3.3.2
+Rscript ToyExampleSample.R
+echo "Job ended on `hostname` at `date`"

@@ -1,0 +1,29 @@
+NYEARSTART = -130000
+NYEAREND   = -120000
+
+DFLAGS = -DSTEREO \
+         -DEISANTA -DBEDMAP2 \
+         -DRWRAP -DRWRAP_PATH -DRWRAP_LIG \
+         -DATMOSDT_LIG -DOCEANDT_LIG \
+         -DPARAMCLIM -DSEARISECLIM \
+         -DSL_ICE5G \
+         -DFORCEPLEIST \
+         -DBEDROCK -DIFLITH \
+         -DNETCDF \
+         -DSCHOOFGL \
+         -DOCMARTIN \
+         -DLEVITUS \
+         -DFACEMELT \
+         -DCALVING \
+         -DCRHMELREAD \
+         -DIFREST=0 \
+         -DNYEARSTART=$(NYEARSTART) \
+         -DNYEAREND=$(NYEAREND) \
+         -DNYEARRES=$(TIMESTAGE) \
+         -DNYEARHIS=1000 \
+         -DNYEAROUT2D=1000 \
+         -DNYEARTAB=100 \
+         -DNYEARTABBUD=100 \
+         -DCLIFFMELT -DTLAPSEPRECIP=0.
+
+include Makevars_common

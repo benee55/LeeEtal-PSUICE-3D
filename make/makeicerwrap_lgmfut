@@ -1,0 +1,37 @@
+DFLAGS = -DSTEREO \
+         -DEISANTA -DBEDMAP2 \
+         -DRESOL80 -DDTIMEICE=8. \
+                              \
+         -DRWRAP -DRWRAP_PATH -DRWRAP_LGMFUT -DRWRAP_TEST \
+                              \
+         -DPARAMCLIM -DSEARISECLIM \
+         -DLIU2D -DLIUCORR -DLIUCORR2 \
+         -DRCMMATRIX -DRCMMATCO2 -DRCMANOM -DRCP85 -DRCPCORR \
+                              \
+         -DSL_ICE5G \
+         -DFORCEPLEIST \
+         -DBEDROCK -DIFLITH \
+         -DNETCDF \
+         -DSCHOOFGL \
+         -DOCMARTIN \
+         -DFACEMELT \
+         -DCALVING \
+         -DCRHMELREAD \
+         -DIFREST=0 \
+         -DNYEARSTART=-30000 \
+         -DNYEAREND=5000 \
+         -DNYEARRES=30000 \
+         -DNYEARHIS=1000 \
+         -DNYEAROUT2D=1000 \
+         -DNYEARTAB=100 \
+         -DNYEARTABBUD=100 \
+         -DCLIFFMELT -DTLAPSEPRECIP=0.
+
+#        -DADAPTDT
+
+#        -DRESOL160 -DDTIMEICE=8. \
+#        -DRESOL80 -DDTIMEICE=4. \
+
+#        -DADAPTDT
+
+include makeicerwrap_common

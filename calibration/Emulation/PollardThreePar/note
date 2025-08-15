@@ -1,0 +1,12 @@
+Emulation-Calibration for 3 parameters
+1. Run LHS_Three.PBS 
+- This runs LHS_Three.R
+- Note there is an option for full factorial or LHS
+
+2. Run GPThree.PBS
+- This runs FitGP_LHS_3.R which fits the Emulator
+- Note there is an option for full factorial or LHS
+
+3. Run MCMC_Three.PBS
+- This runs MCMC_Emulation_Three.R which runs the MCMC emulation
+- 

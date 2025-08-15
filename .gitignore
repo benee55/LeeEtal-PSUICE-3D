@@ -1,0 +1,15 @@
+*.o
+*.so
+*.RData
+*.pdf
+*.PBS.o*
+R/file*
+*.o*
+*.DS_Store
+*.Rhistory
+*.zip
+R/core-*
+*.jpg
+*.png
+*.jpeg
+*.pptx
